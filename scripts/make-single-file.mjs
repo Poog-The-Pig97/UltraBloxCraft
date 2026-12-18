@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const dist = path.resolve('dist');
@@ -27,4 +27,17 @@ const filename = 'ultrabloxcraft-offline.html';
 await mkdir(path.resolve('public'), { recursive: true });
 await writeFile(path.join(dist, filename), html);
 await writeFile(path.join('public', filename), html);
+const rootAssets = path.resolve('assets');
+await mkdir(rootAssets, { recursive: true });
+await cp(path.join(dist, 'assets'), rootAssets, { recursive: true });
+for (const asset of await readdir(rootAssets)) {
+  if (!/\.(js|css)$/.test(asset)) continue;
+  const assetPath = path.join(rootAssets, asset);
+  const contents = await readFile(assetPath, 'utf8');
+  const cleanContents = contents.split('\n')
+    .map(line => line.replace(/[ \t]+$/, '').replace(/^( +)(\t+)/, '$2'))
+    .join('\n');
+  await writeFile(assetPath, cleanContents);
+}
+await writeFile(path.resolve('index.html'), await readFile(path.join(dist, 'index.html')));
 console.log(`Created ${filename} with bundled CSS and JavaScript`);
