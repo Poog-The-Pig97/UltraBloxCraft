@@ -20,3 +20,6 @@ npm run build
 The build produces `dist/ultrabloxcraft-offline.html`, a standalone downloadable HTML game with JavaScript and CSS embedded. It runs offline in a modern browser; browser storage remains local to that browser/profile.
 
 The GitHub Pages workflow deploys the built site when changes are pushed to `main`.
+If the workflow cannot initialize Pages because repository settings are restricted,
+open **Settings → Pages**, choose **GitHub Actions** as the build and deployment
+source, then rerun the workflow.
