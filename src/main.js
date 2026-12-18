@@ -3,8 +3,10 @@ import './style.css';
 
 const WORLD_SIZE = 30;
 const DB_NAME = 'ultrabloxcraft';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = 'worlds';
+const SCRIPT_STORE_NAME = 'clientScripts';
+const APPEARANCE_KEY = 'ultrabloxcraft-client-appearance-v1';
 const TYPES = [
   { name: 'Grass', color: '#62a94d', top: '#79c95d', bottom: '#705139' },
   { name: 'Dirt', color: '#705139' },
@@ -47,6 +49,8 @@ let inventory = Array(TYPES.length).fill(0);
 let health = 20;
 let hunger = 20;
 let berries = 0;
+let currentScriptId = null;
+let builderReturnPage = 'home';
 let hungerClock = 0;
 let starvationClock = 0;
 let regenClock = 0;
@@ -98,16 +102,19 @@ function openDatabase() {
       if (!request.result.objectStoreNames.contains(STORE_NAME)) {
         request.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
       }
+      if (!request.result.objectStoreNames.contains(SCRIPT_STORE_NAME)) {
+        request.result.createObjectStore(SCRIPT_STORE_NAME, { keyPath: 'id' });
+      }
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
 }
 const database = openDatabase();
-function databaseRequest(mode, action) {
+function databaseRequest(mode, action, storeName = STORE_NAME) {
   return database.then(db => new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE_NAME, mode);
-    const request = action(transaction.objectStore(STORE_NAME));
+    const transaction = db.transaction(storeName, mode);
+    const request = action(transaction.objectStore(storeName));
     let result;
     request.onsuccess = () => { result = request.result; };
     request.onerror = () => reject(request.error);
@@ -120,6 +127,9 @@ function listWorlds() { return databaseRequest('readonly', store => store.getAll
 function getWorld(id) { return databaseRequest('readonly', store => store.get(id)); }
 function putWorld(record) { return databaseRequest('readwrite', store => store.put(record)); }
 function removeWorld(id) { return databaseRequest('readwrite', store => store.delete(id)); }
+function listScripts() { return databaseRequest('readonly', store => store.getAll(), SCRIPT_STORE_NAME); }
+function putScript(script) { return databaseRequest('readwrite', store => store.put(script), SCRIPT_STORE_NAME); }
+function removeScript(id) { return databaseRequest('readwrite', store => store.delete(id), SCRIPT_STORE_NAME); }
 function makeWorldRecord() {
   return {
     ...currentWorld,
@@ -367,6 +377,185 @@ function updateSurvivalStatus() {
   status.textContent = gameMode === 'survival' ? `♥ ${health}/20   ◆ ${hunger}/20   Berries ${berries} (F)` : '';
   status.style.display = gameMode === 'survival' && currentWorld ? 'block' : 'none';
 }
+function readAppearance() {
+  const defaults = { accent: '#70a84b', scale: 100, coordinates: true, hotbar: true };
+  try {
+    const saved = JSON.parse(localStorage.getItem(APPEARANCE_KEY) || '{}');
+    return {
+      accent: /^#[0-9a-f]{6}$/i.test(saved.accent) ? saved.accent : defaults.accent,
+      scale: Math.max(80, Math.min(125, Number(saved.scale) || defaults.scale)),
+      coordinates: saved.coordinates !== false,
+      hotbar: saved.hotbar !== false
+    };
+  } catch {
+    return defaults;
+  }
+}
+function applyAppearance(settings) {
+  document.documentElement.style.setProperty('--ui-accent', settings.accent);
+  document.documentElement.style.setProperty('--ui-scale', String(settings.scale / 100));
+  document.getElementById('accent-color').value = settings.accent;
+  document.getElementById('ui-scale').value = settings.scale;
+  document.getElementById('scale-value').value = `${settings.scale}%`;
+  document.getElementById('show-coordinates').checked = settings.coordinates;
+  document.getElementById('show-hotbar').checked = settings.hotbar;
+  document.getElementById('coords').style.display = settings.coordinates ? '' : 'none';
+  document.getElementById('daytime').style.display = settings.coordinates ? '' : 'none';
+  document.getElementById('hotbar').style.display = settings.hotbar ? 'flex' : 'none';
+}
+function saveAppearance() {
+  const settings = {
+    accent: document.getElementById('accent-color').value,
+    scale: Number(document.getElementById('ui-scale').value),
+    coordinates: document.getElementById('show-coordinates').checked,
+    hotbar: document.getElementById('show-hotbar').checked
+  };
+  applyAppearance(settings);
+  try {
+    localStorage.setItem(APPEARANCE_KEY, JSON.stringify(settings));
+    toast('Appearance saved');
+  } catch (error) {
+    console.error('Unable to save client appearance', error);
+    toast('Could not save appearance');
+  }
+}
+function clearScriptEditor() {
+  currentScriptId = null;
+  document.getElementById('script-name').value = 'My Script';
+  document.getElementById('script-source').value = '';
+}
+async function refreshScriptList() {
+  const list = document.getElementById('script-list');
+  list.replaceChildren();
+  try {
+    const scripts = (await listScripts()).sort((a,b) => b.updatedAt - a.updatedAt);
+    if (!scripts.length) {
+      list.innerHTML = '<p class="empty-worlds">No scripts saved on this device.</p>';
+      return;
+    }
+    for (const script of scripts) {
+      const card = document.createElement('div');
+      card.className = 'script-card';
+      const title = document.createElement('strong');
+      title.textContent = script.name;
+      const actions = document.createElement('div');
+      actions.className = 'script-card-actions';
+      const edit = document.createElement('button');
+      edit.className = 'secondary';
+      edit.textContent = 'Edit';
+      edit.addEventListener('click', () => {
+        currentScriptId = script.id;
+        document.getElementById('script-name').value = script.name;
+        document.getElementById('script-source').value = script.code;
+      });
+      const run = document.createElement('button');
+      run.textContent = 'Run';
+      run.addEventListener('click', () => {
+        currentScriptId = script.id;
+        document.getElementById('script-name').value = script.name;
+        document.getElementById('script-source').value = script.code;
+        runCurrentScript();
+      });
+      const remove = document.createElement('button');
+      remove.className = 'danger';
+      remove.textContent = 'Delete';
+      remove.addEventListener('click', () => deleteScript(script.id, script.name));
+      actions.append(edit, run, remove);
+      card.append(title, actions);
+      list.append(card);
+    }
+  } catch (error) {
+    console.error('Unable to read client scripts from IndexedDB', error);
+    list.innerHTML = '<p class="empty-worlds">Could not load saved scripts.</p>';
+  }
+}
+async function saveCurrentScript() {
+  const name = document.getElementById('script-name').value.trim();
+  const code = document.getElementById('script-source').value;
+  if (!name || !code.trim()) {
+    toast('Add a name and script source');
+    return;
+  }
+  const script = { id: currentScriptId || crypto.randomUUID(), name, code, updatedAt: Date.now() };
+  try {
+    await putScript(script);
+    currentScriptId = script.id;
+    await refreshScriptList();
+    toast('Script saved on this device');
+  } catch (error) {
+    console.error('Unable to save client script to IndexedDB', error);
+    toast('Could not save script');
+  }
+}
+async function deleteScript(id, name) {
+  if (!confirm(`Delete the script "${name}"?`)) return;
+  try {
+    await removeScript(id);
+    if (currentScriptId === id) clearScriptEditor();
+    await refreshScriptList();
+  } catch (error) {
+    console.error('Unable to delete client script from IndexedDB', error);
+    toast('Could not delete script');
+  }
+}
+const gameApi = Object.freeze({
+  toast: message => toast(String(message)),
+  getPlayerPosition: () => ({
+    x: Number(camera.position.x.toFixed(2)),
+    y: Number(camera.position.y.toFixed(2)),
+    z: Number(camera.position.z.toFixed(2))
+  }),
+  getGameMode: () => gameMode,
+  getBlock: (x,y,z) => {
+    const type = get(x,y,z);
+    return type === undefined ? null : type;
+  },
+  setBlock: (x,y,z,type) => {
+    if (![x,y,z].every(Number.isInteger) || Math.abs(x) > 256 || y < 0 || y > 64 || Math.abs(z) > 256) {
+      throw new RangeError('Block coordinates must be integers within the supported world bounds.');
+    }
+    if (type !== null && (!Number.isInteger(type) || type < 0 || type >= TYPES.length)) {
+      throw new RangeError(`Block type must be null or an index from 0 to ${TYPES.length - 1}.`);
+    }
+    setBlock(x,y,z,type);
+    rebuildMesh();
+    scheduleSave();
+  },
+  getInventory: () => TYPES.map((type,index) => ({ name: type.name, count: inventory[index] })),
+  selectBlock: index => {
+    if (!Number.isInteger(index) || index < 0 || index >= TYPES.length) throw new RangeError('Invalid block selection.');
+    selectBlock(index);
+  },
+  saveWorld: () => saveWorld()
+});
+window.ultraBloxCraft = gameApi;
+function runCurrentScript() {
+  const code = document.getElementById('script-source').value;
+  if (!code.trim()) {
+    toast('Script is empty');
+    return;
+  }
+  if (!confirm('This script has unrestricted access to the game page and browser storage. Run it only if you trust its source. Continue?')) return;
+  try {
+    const result = new Function('game', `"use strict";\n${code}`)(gameApi);
+    if (result && typeof result.then === 'function') {
+      Promise.resolve(result).catch(error => {
+        console.error('Custom script failed', error);
+        toast(`Script error: ${error.message}`);
+      });
+    }
+    toast('Script ran');
+  } catch (error) {
+    console.error('Custom script failed', error);
+    toast(`Script error: ${error.message}`);
+  }
+}
+function openBuilder(returnPage) {
+  builderReturnPage = returnPage;
+  applyAppearance(readAppearance());
+  showPage('builder');
+  refreshScriptList();
+}
 async function refreshWorldList() {
   const list = document.getElementById('world-list');
   list.replaceChildren();
@@ -504,10 +693,25 @@ async function saveAndHome() {
   currentWorld = null;
   document.getElementById('hud').style.display = 'none';
   document.getElementById('crosshair').style.display = 'none';
+  applyAppearance(readAppearance());
   showPage('home');
   refreshWorldList();
 }
 document.getElementById('new-world').addEventListener('click', () => showPage('create'));
+document.getElementById('open-builder').addEventListener('click', () => openBuilder('home'));
+document.getElementById('pause-builder').addEventListener('click', () => openBuilder('pause'));
+document.getElementById('builder-back').addEventListener('click', () => showPage(builderReturnPage));
+document.getElementById('save-appearance').addEventListener('click', saveAppearance);
+document.getElementById('ui-scale').addEventListener('input', event => {
+  document.getElementById('scale-value').value = `${event.target.value}%`;
+  document.documentElement.style.setProperty('--ui-scale', String(Number(event.target.value) / 100));
+});
+document.getElementById('accent-color').addEventListener('input', event => {
+  document.documentElement.style.setProperty('--ui-accent', event.target.value);
+});
+document.getElementById('new-script').addEventListener('click', clearScriptEditor);
+document.getElementById('save-script').addEventListener('click', saveCurrentScript);
+document.getElementById('run-script').addEventListener('click', runCurrentScript);
 document.getElementById('create-world').addEventListener('click', createWorld);
 document.getElementById('enter-world').addEventListener('click', enterWorld);
 document.getElementById('save-home').addEventListener('click', saveAndHome);
