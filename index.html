@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%2379c95d%22/><rect y=%2240%22 width=%2264%22 height=%2224%22 fill=%22%23705039%22/><rect x=%204%22 y=%204%22 width=%2218%22 height=%2218%22 fill=%22%2390dd70%22/></svg>" />
+    <title>UltraBloxCraft</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="crosshair"></div>
+    <div id="hud">
+      <div id="coords"></div>
+      <div id="daytime"></div>
+      <div id="survival-status"></div>
+      <div id="hotbar"></div>
+    </div>
+    <div id="menu" class="panel">
+      <section id="home-page" class="menu-page">
+        <h1>UltraBloxCraft</h1>
+        <p>Build your own blocky world.</p>
+        <button id="new-world">Create World</button>
+        <p><a class="download-link" href="./ultrabloxcraft-offline.html" download>Download the offline single-file game</a></p>
+        <h2>Your Worlds</h2>
+        <div id="world-list"></div>
+      </div>
+      <section id="create-page" class="menu-page" hidden>
+        <h1>Create World</h1>
+        <label class="field">World name<input id="world-name" maxlength="32" value="My World" /></label>
+        <label class="field">Game mode
+          <select id="world-mode">
+            <option value="survival">Survival</option>
+            <option value="creative">Creative</option>
+          </select>
+        </label>
+        <div class="button-row"><button id="create-world">Create</button><button class="secondary" data-page="home">Back</button></div>
+      </section>
+      <section id="pause-page" class="menu-page" hidden>
+        <h1 id="active-world-title">Paused</h1>
+        <p id="active-world-mode"></p>
+        <button id="enter-world">Enter World</button>
+        <div class="controls">
+          <span><b>WASD</b> Move</span><span><b>Space</b> Jump</span>
+          <span><b>Mouse</b> Look</span><span><b>Left</b> Mine</span>
+          <span><b>Right</b> Place</span><span><b>1-8</b> Select block</span>
+          <span><b>Shift</b> Sprint</span><span><b>F</b> Eat berries</span>
+          <span><b>E</b> Save</span>
+        </div>
+        <div class="button-row"><button id="save-home" class="secondary">Save &amp; Home</button><button id="delete-world" class="danger">Delete World</button></div>
+      </section>
+    </div>
+    <div id="toast"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

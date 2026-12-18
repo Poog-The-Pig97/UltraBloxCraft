@@ -1,0 +1,14 @@
+{
+  "name": "ultrabloxcraft",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/make-single-file.mjs",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^8.4.4"
+  }
+}

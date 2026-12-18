@@ -1,0 +1,47 @@
+:root { font-family: Nunito, Arial, sans-serif; color: white; }
+* { box-sizing: border-box; }
+html, body, #game { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #78b7e8; }
+canvas { display: block; image-rendering: pixelated; }
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+#coords { position: absolute; left: 14px; top: 12px; text-shadow: 2px 2px #1a1a1a; font-size: 14px; }
+#daytime { position: absolute; right: 14px; top: 12px; text-shadow: 2px 2px #1a1a1a; font-size: 14px; }
+#survival-status { position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%); display: flex; gap: 18px; text-shadow: 2px 2px #1a1a1a; font-size: 16px; }
+#hotbar { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 4px; }
+.slot { width: 54px; height: 54px; border: 3px solid rgba(25,25,25,.8); background: rgba(20,20,20,.55); display: grid; place-items: center; position: relative; pointer-events: auto; cursor: pointer; }
+.slot.active { border-color: white; transform: translateY(-3px); }
+.swatch { width: 30px; height: 30px; box-shadow: inset -5px -5px rgba(0,0,0,.16), inset 5px 5px rgba(255,255,255,.12); }
+.slot b { position: absolute; left: 4px; top: 1px; font-size: 12px; color: #ddd; }
+#crosshair { position: fixed; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); z-index: 5; pointer-events: none; }
+#crosshair::before, #crosshair::after { content: ""; position: absolute; background: white; box-shadow: 1px 1px 1px black; }
+#crosshair::before { width: 18px; height: 2px; left: 0; top: 8px; }
+#crosshair::after { width: 2px; height: 18px; left: 8px; top: 0; }
+.panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10; width: min(560px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow-y: auto; text-align: center; background: rgba(20,31,43,.94); border: 4px solid #aebdc8; border-radius: 8px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.panel h1 { margin: 0 0 6px; font-size: 42px; letter-spacing: 1px; }
+.panel h2 { margin: 24px 0 10px; font-size: 19px; }
+.panel p { color: #dce7ef; margin: 0 0 20px; }
+button { border: 3px solid #27394a; border-radius: 5px; background: #70a84b; color: white; font: 900 20px Nunito, sans-serif; padding: 12px 28px; cursor: pointer; box-shadow: inset 0 3px rgba(255,255,255,.18), 0 4px rgba(0,0,0,.25); }
+button:hover { background: #82bd5b; }
+.button-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.button-row button, .world-card button { padding: 8px 14px; font-size: 14px; }
+button.secondary { background: #5d6d7a; }
+button.danger { background: #9c4c48; }
+.field { display: block; max-width: 360px; margin: 16px auto; text-align: left; color: #dce7ef; font-size: 14px; }
+.field input, .field select { display: block; width: 100%; margin-top: 6px; border: 2px solid #8296a7; border-radius: 4px; background: #f3f6f7; color: #18212a; font: 700 16px Nunito, Arial, sans-serif; padding: 10px; }
+.world-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 12px; margin: 8px 0; border: 1px solid #647888; border-radius: 5px; background: rgba(255,255,255,.06); }
+.world-card small { display: block; color: #b9c9d5; margin-top: 3px; }
+.world-card-actions { display: flex; gap: 6px; }
+.empty-worlds { color: #b9c9d5; font-size: 14px; }
+.download-link { color: #c4e6a8; font-size: 14px; }
+.quantity { position: absolute; right: 3px; bottom: 1px; font-size: 12px; text-shadow: 1px 1px #111; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 16px auto 0; max-width: 390px; text-align: left; color: #bccbd7; font-size: 14px; }
+.controls b { color: white; display: inline-block; min-width: 62px; }
+#toast { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 8; background: rgba(20,20,20,.75); border-radius: 4px; padding: 8px 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  .panel { padding: 20px 14px; }
+  .panel h1 { font-size: 34px; }
+  .slot { width: 42px; height: 48px; }
+  .swatch { width: 24px; height: 24px; }
+  #hotbar { gap: 2px; bottom: 12px; }
+}
