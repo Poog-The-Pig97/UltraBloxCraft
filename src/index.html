@@ -15,34 +15,76 @@
       <div id="survival-status"></div>
       <div id="hotbar"></div>
     </div>
-    <div id="menu" class="panel">
-      <section id="home-page" class="menu-page">
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 640 180" role="presentation">
-            <rect width="640" height="180" rx="8" fill="#86c7e9"/>
-            <circle cx="520" cy="48" r="27" fill="#ffe58c"/>
-            <path d="M0 125 120 62l81 48 104-82 116 96 87-61 132 64v53H0Z" fill="#758faf"/>
-            <path d="m248 67 57-39 49 40-28-9-18 17-17-12-19 10Z" fill="#f2f4e7"/>
-            <path d="M0 130 147 91l106 44 131-52 96 49 87-37 73 32v53H0Z" fill="#5c994f"/>
-            <path d="m0 155 140-29 92 25 116-36 104 39 94-25 94 24v27H0Z" fill="#77b85a"/>
-            <g stroke="#293b3c" stroke-width="4" stroke-linejoin="round">
-              <path d="M86 113h22v38H86z" fill="#855833"/>
-              <path d="M70 91h28v26H70zM96 78h28v28H96zM112 99h27v24h-27z" fill="#40884c"/>
-              <path d="M472 117h19v35h-19z" fill="#855833"/>
-              <path d="M456 99h25v25h-25zM478 83h27v28h-27zM500 101h25v25h-25z" fill="#40884c"/>
-              <path d="M286 139h25v25h-25zM311 139h25v25h-25zM336 139h25v25h-25z" fill="#d9c58a"/>
-              <path d="M311 114h25v25h-25z" fill="#a85d4e"/>
-            </g>
-            <path d="M333 122h7v7h-7z" fill="#fff"/>
-          </svg>
+    <div id="menu" class="panel is-home">
+      <section id="home-page" class="menu-page home-page">
+        <div class="home-hero">
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 900 560" role="presentation">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1">
+                  <stop stop-color="#14213c"/>
+                  <stop offset=".58" stop-color="#563f67"/>
+                  <stop offset="1" stop-color="#efa675"/>
+                </linearGradient>
+                <linearGradient id="water" x2="0" y2="1">
+                  <stop stop-color="#6097a4"/>
+                  <stop offset="1" stop-color="#243b58"/>
+                </linearGradient>
+                <linearGradient id="sunset" x2="0" y2="1">
+                  <stop stop-color="#ffdf9a"/>
+                  <stop offset="1" stop-color="#ef986d"/>
+                </linearGradient>
+              </defs>
+              <rect width="900" height="560" fill="url(#sky)"/>
+              <circle cx="696" cy="164" r="70" fill="url(#sunset)" opacity=".95"/>
+              <g fill="#fff2d6" opacity=".8">
+                <path d="M108 100h5v5h-5zM198 58h4v4h-4zM310 128h5v5h-5zM526 80h4v4h-4zM793 67h5v5h-5zM844 188h4v4h-4zM423 49h4v4h-4z"/>
+              </g>
+              <path d="M0 338 130 228l98 83 126-176 128 175 96-112 118 121 88-99 116 113v227H0Z" fill="#34445f"/>
+              <path d="m252 277 102-142 83 114-47-21-26 27-27-13-31 34Z" fill="#d5d8d1" opacity=".94"/>
+              <path d="m481 286 97-88 118 121-47-19-28 15-27-16-30 20Z" fill="#9e9baa" opacity=".9"/>
+              <path d="M0 357 139 286l110 78 132-77 131 81 119-68 113 66 91-50 65 34v215H0Z" fill="#304e52"/>
+              <path d="M0 415 146 352l109 70 136-61 126 80 123-58 126 55 95-45 39 18v149H0Z" fill="#416d58"/>
+              <path d="M0 450 130 422l140 62 128-54 157 73 124-48 141 49 80-24v80H0Z" fill="url(#water)"/>
+              <path d="M0 475 110 454l87 17-94 8-46 17 141-7-119 19H0zm474 32 148-18-97 15-81 17 201-11-91 20H450zm270-7 99-20-62 17-52 16 145-8v22h-181z" fill="#9bc5b7" opacity=".42"/>
+              <g stroke="#253746" stroke-width="7" stroke-linejoin="round">
+                <path d="M119 314h54v94h-54z" fill="#805437"/>
+                <path d="M91 282h67v66H91zM142 251h67v68h-67zM186 294h65v63h-65zM114 339h61v59h-61z" fill="#3c7855"/>
+                <path d="M704 350h42v72h-42z" fill="#845839"/>
+                <path d="M677 318h57v57h-57zM721 288h60v61h-60zM764 325h58v57h-58z" fill="#477e55"/>
+                <path d="M516 373h36v102h-36z" fill="#825737"/>
+                <path d="M485 349h58v58h-58zM526 319h60v61h-60zM569 356h58v58h-58zM510 397h58v55h-58z" fill="#39764e"/>
+                <path d="M359 420h48v48h-48zM407 420h48v48h-48zM455 420h48v48h-48z" fill="#d4bd86"/>
+                <path d="M407 372h48v48h-48z" fill="#a85d4e"/>
+                <path d="M416 390h8v8h-8zM440 390h8v8h-8z" fill="#f8e9be" stroke="none"/>
+              </g>
+              <path d="M0 520h900v40H0z" fill="#1e3341" opacity=".75"/>
+              <path d="M36 540h62m26 0h18m590 0h30m18 0h44" stroke="#f4d296" stroke-width="4" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="home-intro">
+            <p class="home-eyebrow"><span class="status-dot"></span> A WORLD WAITING TO BE BUILT</p>
+            <h1>UltraBlox<span>Craft</span></h1>
+            <p class="home-description">Mine the wild. Build your legend. Make every block count.</p>
+            <div class="home-actions">
+              <button id="new-world" class="home-primary">Create World <span aria-hidden="true">➜</span></button>
+              <a class="home-button home-secondary" href="https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/client-workshop-offline.html">Client Patcher</a>
+            </div>
+            <a class="download-link" href="https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/ultrabloxcraft-offline.html">↓ Download the offline game</a>
+            <div class="home-features">
+              <span><b>2</b> GAME MODES</span>
+              <span><b>8</b> BLOCK TYPES</span>
+              <span><b>∞</b> WAYS TO BUILD</span>
+            </div>
+          </div>
         </div>
-        <h1>UltraBloxCraft</h1>
-        <p>Build your own blocky world.</p>
-        <button id="new-world">Create World</button>
-        <button id="open-builder" class="secondary">Client Workshop</button>
-        <p><a class="download-link" href="https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/ultrabloxcraft-offline.html">Download the offline single-file game</a></p>
-        <h2>Your Worlds</h2>
-        <div id="world-list"></div>
+        <div class="world-shelf">
+          <div class="section-header">
+            <div><h2>Your Worlds</h2><p>Pick up where your next adventure begins.</p></div>
+            <span id="world-count" class="world-count">0 WORLDS</span>
+          </div>
+          <div id="world-list" class="world-grid"></div>
+        </div>
       </div>
       <section id="create-page" class="menu-page" hidden>
         <h1>Create World</h1>
@@ -66,40 +108,8 @@
           <span><b>Shift</b> Sprint</span><span><b>F</b> Eat berries</span>
           <span><b>E</b> Save</span>
         </div>
-        <button id="pause-builder" class="secondary compact-button">Client Workshop</button>
+        <a class="secondary compact-button patcher-link" href="https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/client-workshop-offline.html">Download Client Patcher</a>
         <div class="button-row"><button id="save-home" class="secondary">Save &amp; Home</button><button id="delete-world" class="danger">Delete World</button></div>
-      </section>
-      <section id="builder-page" class="menu-page" hidden>
-        <h1>Client Workshop</h1>
-        <p>Personalize your interface and make local scripts.</p>
-        <div class="builder-section">
-          <h2>Interface</h2>
-          <label class="field">Accent color<input id="accent-color" type="color" value="#70a84b" /></label>
-          <label class="field">Interface scale <output id="scale-value">100%</output>
-            <input id="ui-scale" type="range" min="80" max="125" value="100" />
-          </label>
-          <label class="check-field"><input id="show-coordinates" type="checkbox" checked /> Show coordinates and time</label>
-          <label class="check-field"><input id="show-hotbar" type="checkbox" checked /> Show hotbar</label>
-          <button id="save-appearance" class="compact-button">Save Appearance</button>
-        </div>
-        <div class="builder-section">
-          <h2>Custom JavaScript</h2>
-          <p class="script-warning">Scripts run as unrestricted JavaScript in this page. They can read or change game data, browser storage, and the page. Only run scripts you trust.</p>
-          <label class="field">Script name<input id="script-name" maxlength="40" value="My Script" /></label>
-          <label class="field">Script source
-            <textarea id="script-source" spellcheck="false">// Example: show a message and inspect your position
-game.toast(`Hello from ${game.getGameMode()} mode!`);
-console.log(game.getPlayerPosition());</textarea>
-          </label>
-          <div class="button-row">
-            <button id="new-script" class="secondary">New Script</button>
-            <button id="save-script" class="secondary">Save Script</button>
-            <button id="run-script">Run Script</button>
-          </div>
-          <h3>Saved on this device</h3>
-          <div id="script-list"></div>
-        </div>
-        <div class="button-row"><button id="builder-back" class="secondary">Back</button></div>
       </section>
     </div>
     <div id="toast"></div>

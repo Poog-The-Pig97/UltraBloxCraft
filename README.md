@@ -11,7 +11,7 @@ npm run dev
 
 Worlds are stored in the browser with IndexedDB. Create a world from the home screen and choose Survival or Creative. Survival mode includes hearts, hunger, finite block stacks, mining drops, and berries.
 
-The Client Workshop changes the HUD accent, scale, and visibility, and stores custom scripts locally. Scripts execute as unrestricted JavaScript in the game page; run only scripts you trust.
+The separate Client Patcher accepts the standalone game HTML, customizes its HUD, and embeds enabled JavaScript scripts into a newly downloaded client. Patched scripts execute as unrestricted JavaScript when entering a world; the game asks for confirmation first. Only include code you trust.
 
 ## Build and offline download
 
@@ -19,8 +19,7 @@ The Client Workshop changes the HUD accent, scale, and visibility, and stores cu
 npm run build
 ```
 
-The build produces `dist/ultrabloxcraft-offline.html`, a standalone downloadable HTML game with JavaScript and CSS embedded. It runs offline in a modern browser; browser storage remains local to that browser/profile.
-The [latest standalone download](https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/ultrabloxcraft-offline.html) is also attached to the GitHub release.
+The build produces `dist/ultrabloxcraft-offline.html` and `dist/client-workshop-offline.html`, standalone HTML files with their CSS and JavaScript embedded. Both run offline in a modern browser. Download the [game client](https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/ultrabloxcraft-offline.html) and [Client Patcher](https://github.com/Poog-The-Pig97/UltraBloxCraft/releases/latest/download/client-workshop-offline.html) from the latest GitHub release.
 
 GitHub Pages is configured to publish the repository root from `main`. Run
 `npm run build` before pushing changes; it refreshes the root website assets.

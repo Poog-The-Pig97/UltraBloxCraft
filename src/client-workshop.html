@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111c29" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%2379c95d%22/><rect y=%2240%22 width=%2264%22 height=%2224%22 fill=%22%23705039%22/><rect x=%224%22 y=%224%22 width=%2218%22 height=%2218%22 fill=%22%2390dd70%22/></svg>" />
+    <title>UltraBloxCraft Client Patcher</title>
+  </head>
+  <body class="patcher-body">
+    <main class="patcher">
+      <header class="patcher-header">
+        <a class="patcher-brand" href="./index.html" aria-label="UltraBloxCraft home">
+          <span class="brand-cube"><i></i><i></i><i></i></span>
+          <span>ULTRABLOXCRAFT<small>CLIENT PATCHER</small></span>
+        </a>
+        <div class="build-tag"><span></span> OFFLINE BUILD TOOL</div>
+      </header>
+
+      <section class="patcher-hero">
+        <div class="patcher-hero-copy">
+          <p class="eyebrow">YOUR GAME. YOUR RULES.</p>
+          <h1>Make it<br /><em>yours.</em></h1>
+          <p>Customize the interface, add your own scripts, and build a standalone client file that belongs to you.</p>
+        </div>
+        <div class="patcher-art" aria-hidden="true">
+          <svg viewBox="0 0 360 230">
+            <path d="M25 190 115 83l44 46 58-87 119 148v44H25Z" fill="#435a70"/>
+            <path d="m166 116 51-74 47 67-28-13-18 17-21-10-19 18Z" fill="#e1e3d8"/>
+            <path d="M0 166 75 119l55 36 78-42 68 46 62-39 42 39v71H0Z" fill="#3c7855"/>
+            <path d="M0 196 80 165l72 31 71-28 68 37 69-22v47H0Z" fill="#70a857"/>
+            <circle cx="294" cy="50" r="22" fill="#ffe39a"/>
+            <g stroke="#223544" stroke-width="5" stroke-linejoin="round">
+              <path d="M120 159h25v48h-25z" fill="#825838"/>
+              <path d="M103 140h29v28h-29zM127 124h29v29h-29zM148 143h28v27h-28z" fill="#468052"/>
+              <path d="M198 178h31v31h-31zM229 178h31v31h-31z" fill="#d9c58a"/>
+              <path d="M229 147h31v31h-31z" fill="#a85d4e"/>
+            </g>
+            <path d="M239 157h6v6h-6zm15 0h6v6h-6z" fill="#fff1d2"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="patch-card">
+        <div class="card-heading"><span class="step-number">01</span><div><h2>Choose your client</h2><p>Select the standalone UltraBloxCraft HTML file you want to patch.</p></div></div>
+        <label class="file-drop" for="client-file">
+          <span class="file-icon">▣</span>
+          <span><strong id="file-label">Choose UltraBloxCraft offline HTML</strong><small>Single-file client · .html</small></span>
+          <input id="client-file" type="file" accept=".html,text/html" />
+          <span class="choose-button">Browse</span>
+        </label>
+      </section>
+
+      <div class="patcher-grid">
+        <section class="patch-card">
+          <div class="card-heading"><span class="step-number">02</span><div><h2>Style your interface</h2><p>Preview and tune your in-game HUD.</p></div></div>
+          <div class="appearance-preview">
+            <div class="preview-top"><span>WORLD 01</span><span>DAY 3</span></div>
+            <div class="preview-crosshair">+</div>
+            <div class="preview-hotbar"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <label class="patch-field">Accent color
+            <span class="color-control"><input id="accent-color" type="color" value="#70a84b" /><code id="accent-value">#70A84B</code></span>
+          </label>
+          <label class="patch-field">Interface scale <output id="scale-value">100%</output>
+            <input id="ui-scale" type="range" min="80" max="125" value="100" />
+          </label>
+          <label class="toggle-field"><span>Coordinates &amp; time</span><input id="show-coordinates" type="checkbox" checked /><i></i></label>
+          <label class="toggle-field"><span>Hotbar</span><input id="show-hotbar" type="checkbox" checked /><i></i></label>
+        </section>
+
+        <section class="patch-card script-card">
+          <div class="card-heading"><span class="step-number">03</span><div><h2>Add custom scripts</h2><p>Write scripts to run when you enter a world.</p></div></div>
+          <div class="script-warning"><strong>Unrestricted JavaScript</strong><span>Scripts can access the page and browser storage. Only include code you trust. The patched game asks before running them.</span></div>
+          <label class="patch-field">Script name<input id="script-name" maxlength="40" value="My Script" /></label>
+          <label class="patch-field">JavaScript source
+            <textarea id="script-source" spellcheck="false">// Runs when you enter a world.
+game.toast(`Welcome to ${game.getGameMode()} mode!`);
+console.log(game.getPlayerPosition());</textarea>
+          </label>
+          <div class="script-actions"><button id="add-script" class="button button-muted">Add script</button><button id="clear-script" class="text-button">Clear editor</button></div>
+          <div id="script-list" class="script-list"><p class="empty-scripts">No scripts added yet.</p></div>
+        </section>
+      </div>
+
+      <section class="patch-card build-card">
+        <div class="build-copy"><span class="step-number">04</span><div><h2>Build your custom client</h2><p>Your settings and enabled scripts will be embedded in a new offline HTML file.</p></div></div>
+        <button id="build-client" class="button build-button"><span>⚒</span> Build patched client</button>
+        <p id="build-status" class="build-status" role="status">Choose an offline client file to begin.</p>
+      </section>
+      <footer><span>ULTRABLOXCRAFT CLIENT PATCHER</span><span>Everything runs locally in your browser.</span></footer>
+    </main>
+    <script type="module" src="./client-workshop.js"></script>
+  </body>
+</html>
